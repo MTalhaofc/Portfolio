@@ -23,7 +23,7 @@ const Header = () => {
   src={profileImg}
   alt="Muhammad Talha"
   className="profile-img"
-/>
+/>              
           </motion.div>
         <motion.h1
           initial={{ opacity: 0, y: 20 }}

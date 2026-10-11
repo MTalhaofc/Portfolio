@@ -16,7 +16,7 @@ const Blog = () => {
       try {
         const response = await fetch('https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/@mtalhaofc');
         const data = await response.json();
-        setArticles(data.items.slice(0, 3));
+        if (data.status === 'ok') setArticles(data.items.slice(0, 3));
       } catch (error) {
         console.log('Medium fetch error:', error);
       }
@@ -105,6 +105,9 @@ const Blog = () => {
             Medium Articles
           </h3>
           <div className="content-grid">
+            {articles.length === 0 && (
+              <p style={{ color: 'var(--text-secondary)' }}>No articles found. Check your Medium username or network.</p>
+            )}
             {articles.map((article, index) => {
               const thumbnail = article.thumbnail || extractImageFromContent(article.content);
               return (
